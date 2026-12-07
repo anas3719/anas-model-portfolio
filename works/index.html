@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="../" />
+    <title>أرشيف الأعمال | أنس عمر</title>
+    <link rel="canonical" href="https://anasomar.sa/works/" />
+    <link rel="stylesheet" href="editorial.css?v=15" />
+  </head>
+  <body class="archive-page">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="أنس عمر" data-label-en="Anas Omar">
+        <b dir="ltr">A<span>.</span>O</b> <span data-en="Anas Omar">أنس عمر</span>
+      </a>
+      <a class="archive-home" href="./#works" data-en="Back to home">العودة للرئيسية</a>
+      <button id="language" type="button">EN</button>
+    </header>
+    <main id="works" class="section archive">
+      <header class="archive-heading">
+        <span class="folio" dir="ltr">ANAS OMAR / WORK ARCHIVE</span>
+        <h1 data-en="Work archive">أرشيف الأعمال</h1>
+      </header>
+      <nav class="archive-filters" aria-label="تصنيف الأعمال" data-label-en="Work category">
+        <a href="works/" data-archive-type="all" data-en="All">الكل</a>
+        <a href="works/?type=regular" data-archive-type="regular" data-en="Commercials">إعلانات تجارية</a>
+        <a href="works/?type=ugc" data-archive-type="ugc" data-en="UGC">محتوى UGC</a>
+      </nav>
+      <div id="archiveStage">
+        <div id="archiveGrid" class="work-grid"></div>
+      </div>
+      <div class="archive-actions">
+        <p id="archiveStatus" role="status"></p>
+        <button type="button" id="archiveMore" data-en="Load more">عرض المزيد</button>
+      </div>
+    </main>
+    <footer>
+      <span dir="ltr">ANAS OMAR © 2026</span>
+      <a href="./#works" data-en="Back to home">العودة للرئيسية</a>
+    </footer>
+    <dialog id="viewer" aria-label="عارض الوسائط" data-label-en="Media viewer">
+      <div class="viewer-bar">
+        <strong id="viewerTitle"></strong>
+        <button type="button" id="closeViewer" aria-label="إغلاق" data-label-en="Close">×</button>
+      </div>
+      <div id="viewerMedia"></div>
+      <a class="text-link" id="viewerLink"></a>
+    </dialog>
+    <script src="works-data.js"></script>
+    <script src="work-brand-assets.js?v=8"></script>
+    <script src="assets/editorial/archive-film-ratios.js"></script>
+    <script src="assets/editorial/r2-media.js"></script>
+    <script src="script.js?v=17"></script>
+  </body>
+</html>

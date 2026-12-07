@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /portfolio-admin.html
+Sitemap: https://anasomar.sa/sitemap.xml

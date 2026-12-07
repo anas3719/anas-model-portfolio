@@ -1,19 +1,21 @@
 (function () {
   "use strict";
+  const localPreview = !!document.querySelector('meta[name="local-portfolio-preview"]');
 
   const repository = {
     owner: "anas3719",
-    name: "anas3719.github.io",
+    name: "anas-model-portfolio",
     branch: "main",
   };
 
-  const githubTokenStorageKey = "cast-admin-github-token";
+  const githubTokenStorageKey = "portfolio-admin-anas-model-portfolio-token";
   const categoryLabels = {
     regular: "الإعلانات العادية",
     ugc: "UGC",
   };
 
   const elements = {
+    adminMain: document.querySelector(".admin-main"),
     syncStatus: document.querySelector("#sync-status"),
     reloadData: document.querySelector("#reload-data"),
     githubConnect: document.querySelector("#github-connect"),
@@ -36,6 +38,9 @@
     completionStatus: document.querySelector("#completion-status"),
     workBrand: document.querySelector("#work-brand"),
     workUrl: document.querySelector("#work-url"),
+    featuredVideoField: document.querySelector("#featured-video-field"),
+    workFeaturedVideo: document.querySelector("#work-featured-video"),
+    previewFeaturedVideo: document.querySelector("#preview-featured-video"),
     categoryInputs: [...document.querySelectorAll('input[name="category"]')],
     typeInputs: [...document.querySelectorAll('input[name="workType"]')],
     previewFrame: document.querySelector("#work-preview-frame"),
@@ -69,8 +74,7 @@
   let formDirty = false;
   let baseDataSource = "";
   let baseIndexSource = "";
-  let githubToken = loadStoredGithubToken();
-  let publishAfterConnection = false;
+  let githubToken = localPreview ? "" : loadStoredGithubToken();
   let toastTimer = null;
   let worksSortable = null;
 
@@ -91,8 +95,13 @@
   }
 
   function setBusy(isBusy) {
+    const readingFile = window.portfolioContentEditor.isPending();
     document.body.classList.toggle("is-busy", isBusy);
-    elements.publishChanges.disabled = isBusy || !dataDirty || formDirty;
+    elements.adminMain.inert = isBusy;
+    document.querySelector('#portfolio-content-panel').inert = isBusy || readingFile;
+    elements.reloadData.disabled = isBusy || readingFile;
+    elements.githubConnect.disabled = isBusy;
+    elements.publishChanges.disabled = isBusy || readingFile || (!dataDirty && !formDirty);
   }
 
   function showToast(message, state = "") {
@@ -107,35 +116,49 @@
   }
 
   function loadStoredGithubToken() {
-    try {
-      return localStorage.getItem(githubTokenStorageKey)
-        || sessionStorage.getItem(githubTokenStorageKey)
-        || "";
-    } catch (error) {
-      return "";
+    for (const storageName of ["localStorage", "sessionStorage"]) {
+      try {
+        const storage = window[storageName];
+        const saved = storage.getItem(githubTokenStorageKey);
+        if (saved) return saved;
+      } catch (error) {
+        // Try session storage even when persistent storage is blocked.
+      }
     }
+    return "";
   }
 
   function storeGithubToken(token, rememberOnDevice) {
+    const preferred = rememberOnDevice ? "localStorage" : "sessionStorage";
+    let savedTo = "memory";
     try {
-      if (rememberOnDevice) {
-        localStorage.setItem(githubTokenStorageKey, token);
-        sessionStorage.removeItem(githubTokenStorageKey);
-      } else {
-        sessionStorage.setItem(githubTokenStorageKey, token);
-        localStorage.removeItem(githubTokenStorageKey);
-      }
+      window[preferred].setItem(githubTokenStorageKey, token);
+      savedTo = preferred;
     } catch (error) {
-      sessionStorage.setItem(githubTokenStorageKey, token);
+      if (rememberOnDevice) {
+        try {
+          window.sessionStorage.setItem(githubTokenStorageKey, token);
+          savedTo = "sessionStorage";
+        } catch (storageError) {
+          // Publishing still works for this open page.
+        }
+      }
     }
+    for (const storageName of ["localStorage", "sessionStorage"]) {
+      if (storageName === savedTo) continue;
+      try { window[storageName].setItem(githubTokenStorageKey, ""); } catch (error) { /* Storage may be blocked. */ }
+    }
+    return savedTo;
   }
 
   function clearStoredGithubToken() {
-    try {
-      localStorage.removeItem(githubTokenStorageKey);
-      sessionStorage.removeItem(githubTokenStorageKey);
-    } catch (error) {
-      // The in-memory connection is still cleared.
+    for (const storageName of ["localStorage", "sessionStorage"]) {
+      try {
+        // Prevent reconnection from the legacy shared key after disconnecting.
+        window[storageName].setItem(githubTokenStorageKey, "");
+      } catch (error) {
+        // The in-memory connection is still cleared.
+      }
     }
   }
 
@@ -160,23 +183,30 @@
     });
 
     if (!response.ok) {
-      if (response.status === 401) throw new Error("رمز GitHub غير صحيح أو انتهت صلاحيته");
-      if (response.status === 403) throw new Error("رمز GitHub لا يملك صلاحية تعديل المستودع");
-      if (response.status === 404) throw new Error("تعذر الوصول إلى مستودع الموقع بهذا الرمز");
       const body = await response.json().catch(() => ({}));
-      throw new Error(body.message || "تعذر الاتصال بـ GitHub");
+      const rateLimited = response.status === 429
+        || (response.status === 403 && (response.headers.get("x-ratelimit-remaining") === "0"
+          || response.headers.has("retry-after") || /rate limit|abuse/i.test(body.message || "")));
+      let message = body.message || "تعذر الاتصال بـ GitHub";
+      if (rateLimited) message = "GitHub أوقف الطلبات مؤقتًا. اتصالك محفوظ؛ حاول النشر لاحقًا";
+      else if (response.status === 401) message = "انتهت صلاحية اتصال GitHub أو أُلغي الرمز. حدّث الاتصال من زر GitHub";
+      else if (response.status === 403) message = "GitHub رفض النشر. اتصالك محفوظ؛ راجع صلاحية تعديل المستودع من زر GitHub";
+      else if (response.status === 404) message = "تعذر الوصول إلى مستودع الموقع. راجع المستودع المسموح به من زر GitHub";
+      const error = new Error(message);
+      error.status = response.status;
+      throw error;
     }
 
     if (response.status === 204) return null;
     return response.json();
   }
 
-  function rawGithubUrl(path) {
-    return `https://raw.githubusercontent.com/${repository.owner}/${repository.name}/${repository.branch}/${path}`;
+  function rawGithubUrl(path, ref = repository.branch) {
+    return `https://raw.githubusercontent.com/${repository.owner}/${repository.name}/${ref}/${path}`;
   }
 
-  async function fetchGithubRaw(path) {
-    const response = await fetch(`${rawGithubUrl(path)}?admin=${Date.now()}`, { cache: "no-store" });
+  async function fetchGithubRaw(path, ref) {
+    const response = await fetch(`${rawGithubUrl(path, ref)}?admin=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`تعذر تحميل ${path}`);
     return response.text();
   }
@@ -218,6 +248,11 @@
       url: String(work.url).trim(),
     };
     if (type === "video") normalized.preview = String(work.preview || derivePreviewUrl(work.url)).trim();
+    if (work.selected === true) normalized.selected = true;
+    if (type === "folder" && work.featuredVideo?.url) {
+      const video = normalizeDriveWork(normalized.brand, "video", work.featuredVideo.url);
+      normalized.featuredVideo = { url: video.url, preview: video.preview };
+    }
     return normalized;
   }
 
@@ -232,9 +267,11 @@
 
     try {
       const url = new URL(input);
+      if (url.protocol !== "https:" || url.hostname !== "drive.google.com") return "";
+      if (type === "video" && /\/folders\//.test(url.pathname)) return "";
       const queryId = url.searchParams.get("id");
-      if (queryId) return queryId;
-      const pattern = type === "folder" ? /\/folders\/([A-Za-z0-9_-]+)/ : /\/d\/([A-Za-z0-9_-]+)/;
+      if (queryId && /^\/(?:open|uc)$/.test(url.pathname) && /^[A-Za-z0-9_-]+$/.test(queryId)) return queryId;
+      const pattern = type === "folder" ? /^\/(?:drive\/(?:u\/\d+\/)?)?folders\/([A-Za-z0-9_-]+)(?:\/|$)/ : /^\/file\/(?:u\/\d+\/)?d\/([A-Za-z0-9_-]+)(?:\/|$)/;
       return url.pathname.match(pattern)?.[1] || "";
     } catch (error) {
       return "";
@@ -243,17 +280,26 @@
 
   function detectLinkType(value) {
     const input = String(value || "");
-    if (/drive\.google\.com\/drive\/folders\//i.test(input)) return "folder";
-    if (/drive\.google\.com\/(?:file\/d\/|open\?)/i.test(input)) return "video";
+    if (/drive\.google\.com\/(?:drive\/(?:u\/\d+\/)?)?folders\//i.test(input)) return "folder";
+    if (/drive\.google\.com\/(?:file\/(?:u\/\d+\/)?d\/|open\?|uc\?)/i.test(input)) return "video";
     return "";
   }
 
   function derivePreviewUrl(value) {
     const id = extractDriveId(value, "video");
-    return id ? `https://drive.google.com/file/d/${id}/preview` : "";
+    return id ? videoDriveUrl(value, id, "preview") : "";
   }
 
-  function normalizeDriveWork(brand, type, value) {
+  function videoDriveUrl(value, id, action) {
+    const result = new URL(`https://drive.google.com/file/d/${id}/${action}`);
+    try {
+      const resourceKey = new URL(value).searchParams.get("resourcekey");
+      if (resourceKey) result.searchParams.set("resourcekey", resourceKey);
+    } catch (error) { /* Bare Drive IDs do not have query parameters. */ }
+    return result.href;
+  }
+
+  function normalizeDriveWork(brand, type, value, featuredValue = "") {
     const cleanBrand = String(brand || "").trim();
     if (!cleanBrand) throw new Error("اكتب اسم البراند أو الشركة");
 
@@ -263,18 +309,24 @@
     }
 
     if (type === "folder") {
-      return {
+      const folder = {
         brand: cleanBrand,
         type: "folder",
         url: `https://drive.google.com/drive/folders/${id}`,
       };
+      if (String(featuredValue).trim()) {
+        if (!extractDriveId(featuredValue, "video")) throw new Error("رابط الفيديو الرئيسي غير صحيح؛ اختر رابط فيديو من Google Drive وليس مجلدًا");
+        const video = normalizeDriveWork(cleanBrand, "video", featuredValue);
+        folder.featuredVideo = { url: video.url, preview: video.preview };
+      }
+      return folder;
     }
 
     return {
       brand: cleanBrand,
       type: "video",
-      preview: `https://drive.google.com/file/d/${id}/preview`,
-      url: `https://drive.google.com/file/d/${id}/view`,
+      preview: videoDriveUrl(value, id, "preview"),
+      url: videoDriveUrl(value, id, "view"),
     };
   }
 
@@ -320,7 +372,7 @@
 
     const state = document.createElement("span");
     state.className = "profile-state is-complete";
-    state.textContent = work.type === "folder" ? "مجلد" : "فيديو";
+    state.textContent = work.type === "folder" ? (work.featuredVideo ? "مجلد + فيديو" : "مجلد") : "فيديو";
 
     const dragHandle = document.createElement("button");
     dragHandle.type = "button";
@@ -365,7 +417,7 @@
       if (fromIndex < selectedIndex && toIndex >= selectedIndex) selectedIndex -= 1;
       if (fromIndex > selectedIndex && toIndex <= selectedIndex) selectedIndex += 1;
     }
-    markDataDirty("تم تعديل ترتيب الأعمال");
+    markDataDirty();
     return true;
   }
 
@@ -433,7 +485,7 @@
 
   function switchCategory(category) {
     if (category === activeCategory) return;
-    if (!confirmDiscardForm()) return;
+    if (!stagePendingForm()) return;
     activeCategory = category;
     selectedIndex = null;
     isNewWork = false;
@@ -447,7 +499,9 @@
 
   function fillForm(work, category) {
     elements.workBrand.value = work?.brand || "";
+    document.querySelector("#work-selected").checked = work ? work.selected === true : true;
     elements.workUrl.value = work?.url || "";
+    elements.workFeaturedVideo.value = work?.featuredVideo?.url || "";
     selectRadio(elements.categoryInputs, category);
     selectRadio(elements.typeInputs, work?.type || "video");
     elements.formError.hidden = true;
@@ -457,15 +511,20 @@
   }
 
   function selectWork(index) {
-    if (!confirmDiscardForm()) return;
-    const work = works[activeCategory][index];
+    if (!isNewWork && selectedIndex === index) return;
+    const targetCategory = activeCategory;
+    const work = works[targetCategory][index];
     if (!work) return;
+    if (!stagePendingForm()) return;
+    activeCategory = targetCategory;
+    index = works[targetCategory].indexOf(work);
     selectedIndex = index;
     isNewWork = false;
     formDirty = false;
     elements.editorMode.textContent = "تعديل العمل";
     elements.editorTitle.textContent = work.brand;
     elements.deleteWork.hidden = false;
+    updateCategoryButtons();
     fillForm(work, activeCategory);
     showEditor();
     renderWorks();
@@ -475,7 +534,7 @@
   }
 
   function startNewWork() {
-    if (!confirmDiscardForm()) return;
+    if (!stagePendingForm()) return;
     selectedIndex = null;
     isNewWork = true;
     formDirty = false;
@@ -494,7 +553,7 @@
   function updateCompletionStatus() {
     let complete = false;
     try {
-      normalizeDriveWork(elements.workBrand.value, getSelectedRadio(elements.typeInputs), elements.workUrl.value);
+      normalizeDriveWork(elements.workBrand.value, getSelectedRadio(elements.typeInputs), elements.workUrl.value, elements.workFeaturedVideo.value);
       complete = true;
     } catch (error) {
       complete = false;
@@ -503,36 +562,42 @@
     elements.completionStatus.classList.toggle("is-complete", complete);
   }
 
-  function updatePreview() {
+  function updatePreview(showFeatured = false) {
     const type = getSelectedRadio(elements.typeInputs);
     const id = extractDriveId(elements.workUrl.value, type);
     const hasTarget = Boolean(id);
-    elements.previewFrame.hidden = type !== "video" || !hasTarget;
-    elements.previewPlaceholder.hidden = type === "video" && hasTarget;
-    elements.previewPlaceholder.classList.toggle("is-folder", type === "folder" && hasTarget);
-    elements.previewPlaceholder.innerHTML = type === "folder" && hasTarget
+    elements.featuredVideoField.hidden = type !== "folder";
+    elements.workFeaturedVideo.disabled = type !== "folder";
+    const preview = derivePreviewUrl(type === "folder" ? elements.workFeaturedVideo.value : elements.workUrl.value);
+    const showVideo = Boolean(preview) && (type === "video" || showFeatured || elements.previewFrame.getAttribute("src") === preview);
+    elements.previewFeaturedVideo.disabled = type !== "folder" || !preview;
+    elements.previewFrame.hidden = !showVideo;
+    elements.previewPlaceholder.hidden = showVideo;
+    elements.previewPlaceholder.classList.toggle("is-folder", type === "folder");
+    elements.previewPlaceholder.innerHTML = type === "folder"
       ? '<i data-lucide="folder-open" aria-hidden="true"></i><span>مجلد البراند</span>'
       : '<i data-lucide="circle-play" aria-hidden="true"></i><span>معاينة العمل</span>';
-
-    if (type === "video" && hasTarget) {
-      const preview = `https://drive.google.com/file/d/${id}/preview`;
-      if (elements.previewFrame.src !== preview) elements.previewFrame.src = preview;
-      elements.openWorkLink.href = `https://drive.google.com/file/d/${id}/view`;
-    } else {
-      elements.previewFrame.src = "about:blank";
-      elements.openWorkLink.href = type === "folder" && hasTarget
-        ? `https://drive.google.com/drive/folders/${id}`
-        : "#";
-    }
+    const target = showVideo ? preview : "about:blank";
+    if (elements.previewFrame.getAttribute("src") !== target) elements.previewFrame.src = target;
+    elements.openWorkLink.href = hasTarget
+      ? (type === "folder" ? `https://drive.google.com/drive/folders/${id}` : videoDriveUrl(elements.workUrl.value, id, "view"))
+      : "#";
+    elements.openWorkLink.querySelector("span").textContent = type === "folder" ? "دخول المجلد" : "فتح في Google Drive";
     elements.openWorkLink.hidden = !hasTarget;
     initializeIcons();
   }
 
-  function markDataDirty(message) {
+  function markDataDirty() {
     dataDirty = true;
-    formDirty = false;
-    elements.publishChanges.disabled = false;
-    setSyncStatus(message || "لديك تغييرات غير منشورة", "dirty");
+    elements.publishChanges.disabled = window.portfolioContentEditor.isPending();
+    setSyncStatus("لديك تغييرات غير محفوظة", "dirty");
+  }
+
+  function handleContentChange(hasChanges) {
+    if (hasChanges) markDataDirty();
+    setBusy(document.body.classList.contains("is-busy"));
+    if (window.portfolioContentEditor.isPending()) setSyncStatus("جاري قراءة الملف؛ لم يتم النشر بعد");
+    else if (!dataDirty && !formDirty) setSyncStatus("البيانات محدثة", "success");
   }
 
   function handleFormInput(event) {
@@ -541,20 +606,21 @@
       if (detectedType) selectRadio(elements.typeInputs, detectedType);
     }
     formDirty = true;
-    elements.publishChanges.disabled = true;
-    setSyncStatus("تعديل العمل غير محفوظ", "dirty");
+    elements.publishChanges.disabled = window.portfolioContentEditor.isPending();
+    setSyncStatus("لديك تغييرات غير محفوظة", "dirty");
     elements.formError.hidden = true;
     updateCompletionStatus();
     updatePreview();
   }
 
   function saveWork(event) {
-    event.preventDefault();
+    event?.preventDefault();
     elements.formError.hidden = true;
     try {
       const category = getSelectedRadio(elements.categoryInputs);
       const type = getSelectedRadio(elements.typeInputs);
-      const nextWork = normalizeDriveWork(elements.workBrand.value, type, elements.workUrl.value);
+      const nextWork = normalizeDriveWork(elements.workBrand.value, type, elements.workUrl.value, elements.workFeaturedVideo.value);
+      if (document.querySelector("#work-selected").checked) nextWork.selected = true;
       const previousCategory = activeCategory;
 
       if (isNewWork) {
@@ -582,12 +648,18 @@
       updateCategoryButtons();
       fillForm(nextWork, activeCategory);
       renderWorks();
-      markDataDirty("تم حفظ العمل كمسودة");
-      showToast("تم حفظ العمل. اضغط نشر التغييرات لإظهاره في الموقع", "success");
+      markDataDirty();
+      return true;
     } catch (error) {
       elements.formError.textContent = error.message;
       elements.formError.hidden = false;
+      elements.formError.scrollIntoView({ block: "nearest" });
+      return false;
     }
+  }
+
+  function stagePendingForm() {
+    return !formDirty || saveWork();
   }
 
   function confirmDiscardForm() {
@@ -611,22 +683,25 @@
     formDirty = false;
     showEmptyEditor();
     renderWorks();
-    markDataDirty(`تم حذف ${work.brand} كمسودة`);
-    showToast("تم الحذف. اضغط نشر التغييرات لتطبيقه على الموقع", "success");
+    markDataDirty();
   }
 
   async function loadData() {
+    if (window.portfolioContentEditor.isPending() || document.body.classList.contains("is-busy")) return;
     if ((dataDirty || formDirty) && !window.confirm("سيتم تجاهل التغييرات غير المنشورة. هل تريد المتابعة؟")) return;
     setBusy(true);
     setSyncStatus("جاري تحميل البيانات");
     try {
-      [baseDataSource, baseIndexSource] = await Promise.all([
-        fetchGithubRaw("works-data.js"),
-        fetchGithubRaw("index.html"),
-      ]);
+      [baseDataSource, baseIndexSource] = await Promise.all(["works-data.js", "index.html"].map(async path => {
+        if (!localPreview) return fetchGithubRaw(path);
+        const response = await fetch(path, {cache:"no-store"});
+        if (!response.ok) throw new Error("تعذرت قراءة نسخة المعاينة");
+        return response.text();
+      }));
       window.portfolioWorks = undefined;
       await loadSourceIntoWindow(baseDataSource);
       works = normalizeWorks(clone(window.portfolioWorks));
+      window.portfolioContentEditor.load(baseIndexSource, handleContentChange);
       activeCategory = "regular";
       selectedIndex = null;
       isNewWork = false;
@@ -654,8 +729,7 @@
     elements.githubConnect.setAttribute("aria-label", githubToken ? "GitHub متصل" : "اتصال GitHub");
   }
 
-  function openGithubDialog(shouldPublish = false) {
-    publishAfterConnection = shouldPublish;
+  function openGithubDialog() {
     elements.githubError.hidden = true;
     elements.githubError.textContent = "";
     elements.githubToken.value = githubToken;
@@ -674,18 +748,18 @@
     elements.githubError.hidden = true;
     try {
       await githubRequest(`/repos/${repository.owner}/${repository.name}`);
-      storeGithubToken(githubToken, elements.rememberToken.checked);
+      const savedTo = storeGithubToken(githubToken, elements.rememberToken.checked);
       updateConnectionButton();
       elements.githubDialog.close();
-      showToast("تم اتصال GitHub بنجاح", "success");
-      if (publishAfterConnection) await publishChanges();
+      showToast(savedTo === "localStorage" ? "تم الاتصال وحفظه على هذا المتصفح"
+        : savedTo === "sessionStorage" ? "تم الاتصال لهذه الجلسة؛ الاتصال الدائم غير محفوظ"
+          : "تم الاتصال لهذه الصفحة فقط؛ المتصفح يمنع حفظ الاتصال", "success");
     } catch (error) {
       githubToken = previousToken;
       elements.githubError.textContent = error.message;
       elements.githubError.hidden = false;
     } finally {
       elements.confirmGithub.disabled = false;
-      publishAfterConnection = false;
     }
   }
 
@@ -708,15 +782,15 @@
     return html.replace(/works-data\.js(?:\?v=[^"']*)?/g, `works-data.js?v=${version}`);
   }
 
-  async function createBlob(content) {
+  async function createBlob(content, binary = false) {
     return githubRequest(`/repos/${repository.owner}/${repository.name}/git/blobs`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: encodeBase64Utf8(content), encoding: "base64" }),
+      body: JSON.stringify({ content: binary ? content : encodeBase64Utf8(content), encoding: "base64" }),
     });
   }
 
-  async function waitForPublicData(expectedSource, version) {
+  async function waitForPublicData(expectedSource, expectedIndexSource, version) {
     for (let attempt = 0; attempt < 30; attempt += 1) {
       try {
         const [dataResponse, indexResponse] = await Promise.all([
@@ -724,7 +798,7 @@
           fetch(`index.html?admin=${version}-${attempt}`, { cache: "no-store" }),
         ]);
         const [dataSource, indexSource] = await Promise.all([dataResponse.text(), indexResponse.text()]);
-        if (dataSource === expectedSource && indexSource.includes(`works-data.js?v=${version}`)) return true;
+        if (dataSource === expectedSource && indexSource === expectedIndexSource) return true;
       } catch (error) {
         // GitHub Pages may briefly serve the previous deployment.
       }
@@ -734,22 +808,26 @@
   }
 
   async function publishChanges() {
-    if (formDirty) {
-      showToast("احفظ تعديل العمل أولاً", "error");
+    if (localPreview) { setSyncStatus("هذه معاينة محلية؛ لم يُحفظ أو يُنشر أي تغيير", "dirty"); return; }
+    if (document.body.classList.contains("is-busy") || window.portfolioContentEditor.isPending()) return;
+    if (!stagePendingForm()) {
+      document.querySelector('[data-admin-view="works"]').click();
       return;
     }
     if (!dataDirty) return;
     if (!githubToken) {
-      openGithubDialog(true);
+      elements.publishChanges.hidden = false;
+      setSyncStatus("اربط GitHub ثم اضغط حفظ كل التغييرات", "error");
       return;
     }
 
     setBusy(true);
     setSyncStatus("جاري تجهيز النشر");
     try {
+      const ref = await githubRequest(`/repos/${repository.owner}/${repository.name}/git/ref/heads/${repository.branch}`);
       const [remoteDataSource, remoteIndexSource] = await Promise.all([
-        fetchGithubRaw("works-data.js"),
-        fetchGithubRaw("index.html"),
+        fetchGithubRaw("works-data.js", ref.object.sha),
+        fetchGithubRaw("index.html", ref.object.sha),
       ]);
       if (remoteDataSource !== baseDataSource || remoteIndexSource !== baseIndexSource) {
         throw new Error("تغيرت بيانات الموقع منذ فتح اللوحة. اضغط تحديث البيانات ثم أعد تعديلك");
@@ -757,16 +835,16 @@
 
       const nextDataSource = serializeWorks(works);
       const version = createVersion();
-      const nextIndexSource = updateWorksVersion(baseIndexSource, version);
-      const ref = await githubRequest(`/repos/${repository.owner}/${repository.name}/git/ref/heads/${repository.branch}`);
+      const nextIndexSource = updateWorksVersion(window.portfolioContentEditor.apply(baseIndexSource), version);
       const currentCommit = await githubRequest(`/repos/${repository.owner}/${repository.name}/git/commits/${ref.object.sha}`);
 
       setSyncStatus("جاري رفع التغييرات");
       const files = [
         { path: "works-data.js", content: nextDataSource },
         { path: "index.html", content: nextIndexSource },
+        ...window.portfolioContentEditor.files(),
       ];
-      const blobs = await Promise.all(files.map(async (file) => ({ ...file, blob: await createBlob(file.content) })));
+      const blobs = await Promise.all(files.map(async (file) => ({ ...file, blob: await createBlob(file.content, file.binary) })));
       const tree = await githubRequest(`/repos/${repository.owner}/${repository.name}/git/trees`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -779,7 +857,7 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          message: "Update portfolio works from admin panel",
+          message: "Update portfolio content and works from admin panel",
           tree: tree.sha,
           parents: [ref.object.sha],
         }),
@@ -792,10 +870,11 @@
 
       baseDataSource = nextDataSource;
       baseIndexSource = nextIndexSource;
+      window.portfolioContentEditor.saved();
       dataDirty = false;
       elements.publishChanges.disabled = true;
       setSyncStatus("جاري نشر الموقع");
-      const deployed = await waitForPublicData(nextDataSource, version);
+      const deployed = await waitForPublicData(nextDataSource, nextIndexSource, version);
       if (deployed) {
         setSyncStatus("تم النشر بنجاح", "success");
         showToast("تم نشر التغييرات على الموقع", "success");
@@ -804,9 +883,11 @@
         showToast("تم الرفع إلى GitHub، وقد يستغرق ظهور التحديث دقيقة", "success");
       }
     } catch (error) {
-      setSyncStatus("تعذر نشر التغييرات", "error");
+      setSyncStatus(error.message, "error");
       showToast(error.message, "error");
-      if (/رمز GitHub|صلاحية/.test(error.message)) {
+      elements.publishChanges.hidden = false;
+      elements.publishChanges.disabled = false;
+      if (error.status === 401) {
         githubToken = "";
         clearStoredGithubToken();
         updateConnectionButton();
@@ -825,11 +906,13 @@
   elements.workForm.addEventListener("submit", saveWork);
   elements.workForm.addEventListener("input", handleFormInput);
   elements.workForm.addEventListener("change", handleFormInput);
+  elements.previewFeaturedVideo.addEventListener("click", () => updatePreview(true));
   elements.cancelEdit.addEventListener("click", () => {
     if (!confirmDiscardForm()) return;
     selectedIndex = null;
     isNewWork = false;
     formDirty = false;
+    elements.publishChanges.disabled = !dataDirty;
     showEmptyEditor();
     renderWorks();
     setSyncStatus(dataDirty ? "لديك تغييرات غير منشورة" : "البيانات محدثة", dataDirty ? "dirty" : "success");
@@ -839,7 +922,7 @@
   elements.cancelDelete.addEventListener("click", () => elements.deleteDialog.close());
   elements.reloadData.addEventListener("click", loadData);
   elements.publishChanges.addEventListener("click", publishChanges);
-  elements.githubConnect.addEventListener("click", () => openGithubDialog(false));
+  elements.githubConnect.addEventListener("click", openGithubDialog);
   elements.githubForm.addEventListener("submit", connectGithub);
   elements.disconnectGithub.addEventListener("click", disconnectGithub);
   elements.closeGithubDialog.addEventListener("click", () => elements.githubDialog.close());
@@ -853,7 +936,7 @@
   });
 
   window.addEventListener("beforeunload", (event) => {
-    if (!dataDirty && !formDirty) return;
+    if (!dataDirty && !formDirty && !window.portfolioContentEditor.isPending()) return;
     event.preventDefault();
     event.returnValue = "";
   });
@@ -861,6 +944,7 @@
   async function initializeAdmin() {
     initializeIcons();
     updateConnectionButton();
+    if (localPreview) { elements.githubConnect.hidden = true; elements.publishChanges.querySelector("span").textContent = "معاينة فقط · النشر معطّل"; }
     await loadData();
   }
 
