@@ -607,7 +607,6 @@ const tickerLogoScale = {
   "tamara.svg": 0.96,
   "lulu.png": 0.95,
   "calo.svg": 1.16,
-  "alsayed-verified.jpg": 1.23,
   "aljazira.svg": 1.08,
   "safa.png": 1.45,
 };
@@ -629,12 +628,14 @@ for (const brand of [
 ]) {
   if (!assets[brand]) continue;
   const mark = el("span", "brand-mark");
+  const hasAlSayedTickerLogo = assets[brand].file === "alsayed-verified.jpg";
+  if (hasAlSayedTickerLogo) mark.classList.add("brand-mark--alsayed");
   if (brand === "معرض الشارقة الدولي للكتاب") {
     mark.classList.add("brand-mark--backed");
     mark.style.backgroundColor = assets[brand].background;
   }
   const img = el("img");
-  img.src = "assets/work-brands/" + assets[brand].file;
+  img.src = "assets/work-brands/" + (hasAlSayedTickerLogo ? "alsayed-ticker.png" : assets[brand].file);
   const size = tickerLogoScale[assets[brand].file];
   if (size) img.style.setProperty("--ticker-logo-scale", size);
   img.alt = tr(brand, titles[brand] || brand);

@@ -836,6 +836,12 @@
       "height": 400,
       "sha256": "05f06da0e03af3c184f11471814404efa16909a0026d9e11b953ad28445bcb77",
       "unmodified": true,
+      "ticker": {
+        "file": "alsayed-ticker.png",
+        "asset": "https://ugc.production.linktr.ee/e1c8631f-5253-423d-91c0-6f79814887ea_Light-Grey-Brown-Minimalist-Aesthetic-Instagram-Story-Highlight-Cover--3-.png",
+        "sha256": "897319133e42c7610e164c8678775788383dd8707d648528bb1ec0cff8b19a6d",
+        "extraction": "Owner-approved crop of the 851x851 official profile image, resized without recolouring"
+      },
       "verification": "Official website or linked official brand profile"
     },
     {

@@ -1030,15 +1030,15 @@ html[dir="ltr"] .cover-word::after {
   }
 }
 .ambient-spot {
-  top: -190px;
-  left: -210px;
-  width: 420px;
-  height: 380px;
-  background: radial-gradient(ellipse, #88264452, #8c29482b 38%, transparent 73%);
+  top: -108px;
+  left: -125px;
+  width: 250px;
+  height: 216px;
+  background: radial-gradient(ellipse, #88264426, #8c29480e 35%, transparent 73%);
   transition: opacity 0.32s;
 }
 .ambient-dark .ambient-spot {
-  background: radial-gradient(ellipse, #c04c704d, #ac3b592b 38%, transparent 73%);
+  background: radial-gradient(ellipse, #c04c7029, #ac3b5910 35%, transparent 73%);
 }
 .ambient-active .ambient-spot {
   opacity: 1;
@@ -1090,6 +1090,17 @@ html[dir="ltr"] .cover-word::after {
 .brand-mark--backed {
   padding: 4px 6px;
   border-radius: 4px;
+}
+.brand-mark--alsayed img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 56px;
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 720px) {
+  .brand-mark--alsayed img { height: 48px; }
 }
 
 #works {
@@ -1718,18 +1729,33 @@ html[lang] .hero h1 {
   font-size: var(--masthead-size);
 }
 html[lang="en"] .hero h1 {
-  font-size: calc(var(--masthead-size) * .45);
-  gap: .11em;
+  justify-content: space-between;
+  top: 48%;
+  font-size: calc(var(--masthead-size) * .37);
+  gap: 0;
+}
+html[lang="en"] #cover-name .cover-word:first-child {
+  translate: .12em -.31em;
 }
 @media (min-width: 1650px) { html[lang] .hero h1 { --masthead-size: 560px; } }
 @media (max-width: 1399px) { html[lang] .hero h1 { --masthead-size: 422px; } }
 @media (max-width: 1189px) { html[lang] .hero h1 { --masthead-size: 348px; } }
 @media (min-width: 992px) and (max-width: 1189px) { .hero { --portrait-width: 394px; } }
+@media (min-width: 721px) and (max-width: 1189px) {
+  html[lang="en"] .hero h1 { font-size: calc(var(--masthead-size) * .335); }
+  html[lang="en"] #cover-name .cover-word:last-child { font-size: .93em; }
+}
 @media (max-width: 991px) { html[lang] .hero h1 { --masthead-size: 265px; } }
 @media (max-width: 759px) { html[lang] .hero h1 { --masthead-size: 214px; } }
 @media (max-width: 720px) {
   html[lang] .hero h1 { top: 62px; --masthead-size: 178px; }
-  html[lang="en"] .hero h1 { top: 100px; }
+  html[lang="en"] .hero h1 {
+    justify-content: center;
+    top: 100px;
+    font-size: calc(var(--masthead-size) * .45);
+    gap: .16em;
+  }
+  html[lang="en"] #cover-name .cover-word:first-child { translate: 0 -.21em; }
 }
 @media (max-width: 510px) { html[lang] .hero h1 { --masthead-size: 144px; } }
 @media (max-width: 414px) { html[lang] .hero h1 { --masthead-size: 131px; } }
