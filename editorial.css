@@ -996,8 +996,7 @@ html[dir="ltr"] .cover-word::after {
     max-height: calc(100% + 23px);
   }
 }
-.cover-light,
-.ambient-spot {
+.cover-light {
   position: absolute;
   pointer-events: none;
   opacity: 0;
@@ -1029,19 +1028,40 @@ html[dir="ltr"] .cover-word::after {
     opacity: 0.6;
   }
 }
-.ambient-spot {
-  top: -108px;
-  left: -125px;
-  width: 250px;
-  height: 216px;
-  background: radial-gradient(ellipse, #88264426, #8c29480e 35%, transparent 73%);
-  transition: opacity 0.32s;
+.site-header nav a,
+.archive-home,
+.hero-actions a {
+  position: relative;
 }
-.ambient-dark .ambient-spot {
-  background: radial-gradient(ellipse, #c04c7029, #ac3b5910 35%, transparent 73%);
+:is(.site-header nav a, .archive-home, .hero-actions a)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline: 0;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--wine);
+  transform: scaleX(0);
+  transition: transform .14s ease-out;
 }
-.ambient-active .ambient-spot {
-  opacity: 1;
+.hero-actions a::after {
+  inset-inline: 10px;
+  bottom: -5px;
+}
+:is(.site-header nav a, .archive-home, .hero-actions a):focus-visible::after {
+  transform: scaleX(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: url("assets/editorial/camera-pointer.svg") 3 3, auto;
+  }
+  a[href] {
+    cursor: pointer;
+  }
+  :is(.site-header nav a, .archive-home, .hero-actions a):hover::after {
+    transform: scaleX(1);
+  }
 }
 .cover-caption {
   z-index: 4;
@@ -1361,6 +1381,21 @@ html[lang="en"] .poster .work-info .editorial-wordmark {
   object-fit: cover;
   pointer-events: none;
   z-index: 2;
+}
+.poster-tap-focus {
+  position: fixed;
+  width: 64px;
+  height: 64px;
+  translate: -50% -50%;
+  z-index: 4;
+  pointer-events: none;
+  background: url("assets/editorial/tap-focus.svg") center / contain no-repeat;
+  animation: tap-focus .29s ease-out both;
+}
+@keyframes tap-focus {
+  from { opacity: 0; scale: 1.2; }
+  20%, 45% { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: .94; }
 }
 .viewer-bar,
 #viewerLink {
@@ -1769,9 +1804,12 @@ html[lang="en"] #cover-name .cover-word:first-child {
     transform: none;
   }
   .cover-word::after,
-  .ambient-spot,
+  .poster-tap-focus,
   .cursor-word {
     display: none !important;
+  }
+  :is(.site-header nav a, .archive-home, .hero-actions a)::after {
+    transition: none;
   }
   .ticker {
     overflow-x: auto;

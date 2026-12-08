@@ -76,40 +76,11 @@ const el = (tag, cls, txt) => {
   if (txt) n.textContent = txt;
   return n;
 };
-const ambient = [document.body, $("#works"), $(".portfolio-reel")].filter(Boolean).map(surface => {
+[document.body, $("#works"), $(".portfolio-reel")].filter(Boolean).forEach(surface => {
   const layer = el("div", surface === document.body ? "ambient-layer" : "ambient-layer ambient-dark");
-  const spot = el("div", "ambient-spot");
   layer.setAttribute("aria-hidden", "true");
-  layer.append(spot);
   surface.prepend(layer);
-  return { layer, spot };
 });
-let pointer, ambientFrame;
-function moveAmbient() {
-  if (!pointer || !hoverReady() || ambientFrame) return;
-  ambientFrame = requestAnimationFrame(() => {
-    ambientFrame = 0;
-    if (!pointer || !hoverReady()) return;
-    const origins = ambient.map(({ layer }) => layer.getBoundingClientRect());
-    ambient.forEach(({ layer, spot }, i) => {
-      const { left, top } = origins[i];
-      spot.style.transform = `translate(${pointer.x - left}px,${pointer.y - top}px)`;
-      layer.classList.add("ambient-active");
-    });
-  });
-}
-function clearAmbient() {
-  pointer = null;
-  ambient.forEach(({ layer }) => layer.classList.remove("ambient-active"));
-}
-addEventListener("pointermove", event => {
-  if (!hoverReady() || event.pointerType !== "mouse") return;
-  pointer = { x: event.clientX, y: event.clientY };
-  moveAmbient();
-}, { passive: true });
-addEventListener("scroll", moveAmbient, { passive: true });
-document.documentElement.addEventListener("pointerleave", clearAmbient);
-addEventListener("blur", clearAmbient);
 function storage(which, key, value) {
   try {
     if (value === undefined) return window[which].getItem(key);
@@ -186,7 +157,7 @@ function applyLanguage(next) {
 }
 const viewer = $("#viewer");
 let releaseFilm;
-function posterFlight(source, reverse) {
+function posterFlight(source, reverse, tapFocus = false) {
   if (motion.matches || !source?.classList.contains("poster")) return;
   const artwork = source.querySelector(".poster-art");
   if (!artwork) return;
@@ -211,9 +182,22 @@ function posterFlight(source, reverse) {
     easing: reverse ? "cubic-bezier(.42,0,.4,1)" : "cubic-bezier(.22,.65,.25,1)",
   };
   const anime = cover.animate(reverse ? [to, from] : [from, to], timing);
+  const play = tapFocus && !reverse && source.querySelector(":scope > b");
+  if (play) {
+    const r = play.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const dx = b.left + (x - a.left) * b.width / a.width - x;
+    const dy = b.top + (y - a.top) * b.height / a.height - y;
+    const focus = el("span", "poster-tap-focus");
+    focus.setAttribute("aria-hidden", "true");
+    focus.style.left = x + "px";
+    focus.style.top = y + "px";
+    viewer.append(focus);
+    focus.animate([{ transform: "none" }, { transform: `translate(${dx}px,${dy}px)` }], timing);
+  }
   return anime.finished.catch(() => {}).finally(() => cover.remove());
 }
-function present(target, title, content, url, download) {
+function present(target, title, content, url, download, tapFocus = false) {
   stopPreview?.();
   opener = target;
   $("#viewerTitle").textContent = title;
@@ -235,7 +219,8 @@ function present(target, title, content, url, download) {
   }
   viewer.showModal();
   $("#closeViewer").focus({ preventScroll: true });
-  viewerFlight = posterFlight(target, false);
+  viewerFlight = posterFlight(target, false, tapFocus);
+  viewerFlight?.finally(() => viewer.querySelector(".poster-tap-focus")?.remove());
   if (!motion.matches && !viewer.classList.contains("film-viewer"))
     $("#viewerMedia").animate([{ opacity: 0 }, { opacity: 1 }], {
       duration: viewerFlight ? 380 : 200,
@@ -262,7 +247,7 @@ async function dismiss() {
   }
   finish();
 }
-function openNativeFilm(target, work, id, src) {
+function openNativeFilm(target, work, id, src, tapFocus) {
   const movie = el("video", "full-film");
   const cover = el("img", "film-cover");
   const status = el("span", "film-status", tr("تحميل الإعلان…", "Loading film…"));
@@ -284,7 +269,7 @@ function openNativeFilm(target, work, id, src) {
     if (movie.videoHeight > 0) viewer.style.setProperty("--archive-film-ratio", movie.videoWidth / movie.videoHeight);
   }, { once: true });
   viewer.classList.add("film-viewer", "native-film");
-  present(target, nameOf(work), stage);
+  present(target, nameOf(work), stage, null, null, tapFocus);
   let closing = false;
   releaseFilm = () => {
     closing = true;
@@ -310,13 +295,13 @@ function openNativeFilm(target, work, id, src) {
   });
   movie.src = src;
 }
-function openFilm(target, w) {
+function openFilm(target, w, tapFocus = false) {
   const v = getWorkVideo(w);
   if (!v) return;
   const id = workVideoId(w);
   if (!id) return;
   const mediaFile = window.portfolioMediaFiles?.[id];
-  if (mediaFile) return openNativeFilm(target, w, id, new URL(mediaFile, window.portfolioMediaBase).href);
+  if (mediaFile) return openNativeFilm(target, w, id, new URL(mediaFile, window.portfolioMediaBase).href, tapFocus);
   const movie = el("iframe", "full-film");
   movie.setAttribute("aria-label", nameOf(w));
   const poster = target.closest(".work-card")?.querySelector(".poster-art");
@@ -332,7 +317,7 @@ function openFilm(target, w) {
   const stage = document.createDocumentFragment();
   stage.append(movie, filmCover, status);
   viewer.classList.add("film-viewer");
-  present(target, nameOf(w), stage, v.url);
+  present(target, nameOf(w), stage, v.url, null, tapFocus);
   const flight = Promise.resolve(viewerFlight);
   let closed = false, painted = false;
   flight.then(() => {
@@ -406,7 +391,11 @@ function renderWorks(shelf, archiveRows, append = false) {
       );
       if (id) {
         target.type = "button";
-        target.onclick = () => openFilm(target, w);
+        target.onclick = (event) => {
+          const touch = event.pointerType === "touch" ||
+            (!event.pointerType && event.detail > 0 && !fine.matches);
+          openFilm(target, w, touch);
+        };
       }
       const poster = el("img", "poster-art");
       poster.alt = "";
@@ -845,7 +834,6 @@ if (!motion.matches) {
 motion.addEventListener("change", () => {
   scrollState();
   if (!motion.matches) return;
-  clearAmbient();
   finishLeader();
   stopPreview?.();
   intro?.removeAttribute("autoplay");
