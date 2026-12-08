@@ -1,22 +1,38 @@
+@font-face {
+  font-family: Portfolio;
+  src: url("assets/fonts/NotoSansArabic-variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Rakkas;
+  src: url("assets/fonts/Rakkas-arabic.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: dark;
-  --bg: #071014;
-  --surface: #0d171c;
-  --surface-raised: #111e24;
-  --surface-soft: #15242b;
-  --border: #243840;
-  --border-strong: #38535b;
-  --text: #f4f7f8;
-  --muted: #9cafb5;
-  --accent: #1fc8bb;
-  --accent-strong: #10a99f;
-  --gold: #daa94c;
-  --gold-soft: rgba(218, 169, 76, 0.13);
-  --danger: #ef6b70;
-  --danger-soft: rgba(239, 107, 112, 0.12);
-  --success: #5bd09c;
-  --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
-  font-family: "Tajawal", Arial, sans-serif;
+  color-scheme: light;
+  --bg: #f2eee6;
+  --surface: #fbf8f2;
+  --surface-raised: #f6f2eb;
+  --surface-soft: #eae3d8;
+  --border: #c8beb2;
+  --border-strong: #8d8176;
+  --text: #171412;
+  --muted: #605650;
+  --accent: #762939;
+  --accent-strong: #171412;
+  --accent-soft: #eee2e1;
+  --gold: #70461f;
+  --gold-soft: #f1e7d6;
+  --danger: #942f3c;
+  --danger-soft: #f5e3e3;
+  --success: #28614a;
+  --success-soft: #e5eee6;
+  --shadow: 0 18px 48px rgba(23, 20, 18, 0.17);
+  font: 15px/1.65 Portfolio, Arial, sans-serif;
 }
 
 * {
@@ -36,10 +52,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background:
-    linear-gradient(rgba(31, 200, 187, 0.035) 1px, transparent 1px),
-    var(--bg);
-  background-size: 100% 48px;
+  background: var(--bg);
   color: var(--text);
 }
 
@@ -88,9 +101,8 @@ button {
   gap: 24px;
   min-height: 84px;
   padding: 16px clamp(18px, 3vw, 44px);
-  border-bottom: 1px solid var(--border);
-  background: rgba(7, 16, 20, 0.94);
-  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--text);
+  background: var(--bg);
 }
 
 .admin-brand,
@@ -114,10 +126,11 @@ button {
   width: 52px;
   height: 52px;
   place-items: center;
-  border: 1px solid rgba(31, 200, 187, 0.4);
-  border-radius: 6px;
-  background: rgba(31, 200, 187, 0.08);
-  color: var(--accent);
+  flex: none;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  background: var(--text);
+  color: var(--bg);
   font-size: 14px;
   font-weight: 800;
   text-decoration: none;
@@ -134,8 +147,7 @@ button {
 }
 
 .admin-brand h1 {
-  font-size: clamp(20px, 2vw, 26px);
-  line-height: 1.2;
+  font: 400 36px/1.15 Rakkas, Portfolio, Arial, sans-serif;
 }
 
 .sync-status {
@@ -203,9 +215,13 @@ body.is-admin-locked .admin-main {
 }
 
 .button-primary {
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
   background: var(--accent-strong);
-  color: #031715;
+  color: var(--bg);
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--accent);
 }
 
 .button-secondary {
@@ -214,9 +230,9 @@ body.is-admin-locked .admin-main {
 }
 
 .button-add {
-  border-color: rgba(218, 169, 76, 0.55);
-  background: var(--gold-soft);
-  color: #f1c970;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .button-ghost {
@@ -226,9 +242,9 @@ body.is-admin-locked .admin-main {
 }
 
 .button-danger {
-  border-color: rgba(239, 107, 112, 0.55);
+  border-color: var(--danger);
   background: var(--danger-soft);
-  color: #ff9ea2;
+  color: var(--danger);
 }
 
 .button:hover:not(:disabled),
@@ -419,8 +435,8 @@ textarea:focus-visible,
 
 .profile-row:hover,
 .profile-row.is-selected {
-  border-color: rgba(31, 200, 187, 0.62);
-  background: rgba(31, 200, 187, 0.065);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .profile-row.sortable-ghost,
@@ -498,8 +514,8 @@ textarea:focus-visible,
 }
 
 .profile-state.is-complete {
-  border-color: rgba(91, 208, 156, 0.32);
-  background: rgba(91, 208, 156, 0.08);
+  border-color: var(--border);
+  background: var(--success-soft);
   color: var(--success);
 }
 
@@ -562,17 +578,17 @@ textarea:focus-visible,
   align-items: center;
   min-height: 32px;
   padding: 0 12px;
-  border: 1px solid rgba(218, 169, 76, 0.4);
+  border: 1px solid var(--border);
   border-radius: 99px;
   background: var(--gold-soft);
-  color: #edc66e;
+  color: var(--gold);
   font-size: 12px;
   font-weight: 800;
 }
 
 .completion-status.is-complete {
-  border-color: rgba(91, 208, 156, 0.4);
-  background: rgba(91, 208, 156, 0.09);
+  border-color: var(--border);
+  background: var(--success-soft);
   color: var(--success);
 }
 
@@ -672,7 +688,7 @@ textarea:focus-visible,
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #6f838a;
+  color: var(--muted);
 }
 
 .field input.is-invalid,
@@ -742,9 +758,9 @@ textarea:focus-visible,
   width: 52px;
   height: 52px;
   place-items: center;
-  border: 1px solid rgba(31, 200, 187, 0.45);
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: rgba(31, 200, 187, 0.09);
+  background: var(--accent-soft);
   color: var(--accent);
 }
 
@@ -814,10 +830,10 @@ textarea:focus-visible,
 .dialog-error {
   margin-top: 16px;
   padding: 10px 12px;
-  border: 1px solid rgba(239, 107, 112, 0.35);
+  border: 1px solid var(--danger);
   border-radius: 6px;
   background: var(--danger-soft);
-  color: #ffadb0;
+  color: var(--danger);
   font-size: 13px;
 }
 
@@ -841,7 +857,7 @@ textarea:focus-visible,
   height: 54px;
   margin: 0 auto 16px;
   place-items: center;
-  border: 1px solid rgba(239, 107, 112, 0.4);
+  border: 1px solid var(--danger);
   border-radius: 50%;
   background: var(--danger-soft);
   color: var(--danger);
@@ -1022,7 +1038,7 @@ textarea:focus-visible,
   padding: 12px 18px;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
-  background: #14242b;
+  background: var(--surface);
   color: var(--text);
   box-shadow: var(--shadow);
   font-size: 14px;
@@ -1031,13 +1047,13 @@ textarea:focus-visible,
 }
 
 .toast[data-state="error"] {
-  border-color: rgba(239, 107, 112, 0.55);
-  color: #ffadb0;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .toast[data-state="success"] {
-  border-color: rgba(91, 208, 156, 0.55);
-  color: #92e7bc;
+  border-color: var(--success);
+  color: var(--success);
 }
 
 body.is-busy {

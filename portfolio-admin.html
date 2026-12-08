@@ -4,22 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,nofollow" />
-    <meta name="theme-color" content="#071014" />
-    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#f2eee6" />
+    <link rel="icon" href="assets/editorial/icon.svg" type="image/svg+xml" />
     <title>إدارة بورتفوليو أنس عمر</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="assets/fonts/NotoSansArabic-variable.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
     />
-    <link rel="stylesheet" href="portfolio-admin-base.css?v=20260820-1" />
-    <link rel="stylesheet" href="portfolio-admin.css?v=20261112-1" />
+    <link rel="stylesheet" href="portfolio-admin-base.css?v=editorial-1" />
+    <link rel="stylesheet" href="portfolio-admin.css?v=editorial-1" />
   </head>
   <body class="works-admin-page">
     <header class="admin-header">
       <div class="admin-brand">
-        <a href="index.html" class="brand-link" aria-label="العودة إلى البورتفوليو">الموقع</a>
+        <a href="./" class="brand-link" aria-label="العودة إلى البورتفوليو">
+          <b dir="ltr" aria-hidden="true">A<span>.</span>O</b>
+        </a>
         <div>
           <h1>إدارة البورتفوليو</h1>
           <p id="sync-status" class="sync-status" aria-live="polite">جاري تحميل البيانات</p>
@@ -42,8 +45,14 @@
     </header>
 
     <nav class="portfolio-admin-views" aria-label="أقسام الإدارة">
-      <button type="button" class="button button-secondary" data-admin-view="works" aria-pressed="true">الأعمال والإعلانات</button>
-      <button type="button" class="button button-secondary" data-admin-view="content" aria-pressed="false">المحتوى والصور</button>
+      <button type="button" class="button button-secondary" data-admin-view="works" aria-pressed="true">
+        <i data-lucide="clapperboard" aria-hidden="true"></i>
+        الأعمال والإعلانات
+      </button>
+      <button type="button" class="button button-secondary" data-admin-view="content" aria-pressed="false">
+        <i data-lucide="images" aria-hidden="true"></i>
+        المحتوى والصور
+      </button>
     </nav>
     <section id="portfolio-content-panel" class="portfolio-content-panel" aria-label="تعديل محتوى البورتفوليو" hidden>
       <div id="portfolio-content-fields"></div><p id="content-error" class="dialog-error" role="alert" hidden></p>
@@ -163,7 +172,12 @@
                 <input id="work-url" name="url" type="url" inputmode="url" placeholder="الصق رابط الفيديو أو المجلد" required />
               </label>
 
-              <label class="field field-wide"><span><input type="checkbox" id="work-selected"> عرض ضمن الأعمال المختارة</span></label>
+              <label class="field field-wide">
+                <span class="work-featured-toggle">
+                  <input type="checkbox" id="work-selected" />
+                  عرض ضمن الأعمال المختارة
+                </span>
+              </label>
               <div id="featured-video-field" class="field field-wide" hidden>
                 <label for="work-featured-video">الفيديو الرئيسي (اختياري)</label>
                 <input id="work-featured-video" name="featuredVideo" type="url" inputmode="url" dir="ltr" placeholder="رابط الفيديو المختار من المجلد" />
@@ -194,11 +208,11 @@
       </section>
     </main>
 
-    <dialog id="github-dialog" class="admin-dialog">
+    <dialog id="github-dialog" class="admin-dialog" aria-labelledby="github-dialog-title">
       <form id="github-form" method="dialog">
         <div class="dialog-heading">
           <div>
-            <h2>اتصال GitHub</h2>
+            <h2 id="github-dialog-title">اتصال GitHub</h2>
             <p>رمز محدود لمستودع الموقع وصلاحية Contents: Read and write</p>
           </div>
           <button id="close-github-dialog" class="icon-button" type="button" aria-label="إغلاق">
@@ -242,10 +256,10 @@
       </form>
     </dialog>
 
-    <dialog id="delete-dialog" class="admin-dialog admin-dialog-small">
+    <dialog id="delete-dialog" class="admin-dialog admin-dialog-small" aria-labelledby="delete-dialog-title">
       <div class="delete-dialog-content">
         <span class="danger-icon"><i data-lucide="trash-2" aria-hidden="true"></i></span>
-        <h2>حذف العمل؟</h2>
+        <h2 id="delete-dialog-title">حذف العمل؟</h2>
         <p id="delete-work-name"></p>
         <div class="dialog-actions dialog-actions-centered">
           <button id="cancel-delete" class="button button-ghost" type="button">إلغاء</button>
@@ -266,7 +280,7 @@
       integrity="sha384-HZZ/fukV+9G8gwTNjN7zQDG0Sp7MsZy5DDN6VfY3Be7V9dvQpEpR2jF2HlyFUUjU"
       crossorigin="anonymous"
     ></script>
-    <script src="portfolio-content-editor.js?v=20261206-hero-reel-2"></script>
+    <script src="portfolio-content-editor.js?v=editorial-admin-1"></script>
     <script src="portfolio-admin.js?v=domain-preflight-1"></script>
   </body>
 </html>

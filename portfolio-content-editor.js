@@ -171,7 +171,7 @@
   function safeMedia(value) {
     try {
       return (
-        (/^assets\/[A-Za-z0-9_./-]+$/.test(value) && !value.includes("..")) ||
+        (/^assets\/[A-Za-z0-9_./-]+(?:\?v=[A-Za-z0-9_-]+)?$/.test(value) && !value.includes("..")) ||
         new URL(value).protocol === "https:"
       );
     } catch {
