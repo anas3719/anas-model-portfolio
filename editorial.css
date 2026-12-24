@@ -317,6 +317,15 @@ footer a:hover {
   aspect-ratio: 4/3;
   object-fit: contain;
 }
+.intro-video-frame {
+  width: min(100%, 280px);
+  justify-self: center;
+  border-radius: 8px;
+}
+.intro-video-frame video {
+  aspect-ratio: 9 / 16;
+  max-height: none;
+}
 .portfolio-reel {
   background: #21191b;
   color: #fff;
@@ -709,8 +718,11 @@ html[lang="en"] .section-heading h2 {
   .shot {
     margin-bottom: 8px;
   }
-  .media-frame video {
+  .media-frame:not(.intro-video-frame) video {
     max-height: 355px;
+  }
+  .intro-video-frame {
+    width: min(100%, 240px);
   }
   .work-tabs button {
     flex: 1;
