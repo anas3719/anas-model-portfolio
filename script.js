@@ -131,7 +131,7 @@ function applyLanguage(next) {
   }
   const download = $("#details a[download]");
   if (download) download.href =
-    "assets/editorial/anas-omar-comp-card" + tr("", "-en") + ".pdf";
+    "assets/editorial/anas-omar-comp-card" + tr("", "-en") + ".pdf?v=20261225";
   document.title = tr(
     document.documentElement.dataset.titleAr,
     $("#archiveGrid") ? "Work Archive | Anas Omar" : "Anas Omar | Model, Actor & Commercial Talent",
