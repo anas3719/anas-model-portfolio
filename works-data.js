@@ -1,6 +1,18 @@
 window.portfolioWorks = {
   "regular": [
     {
+      "brand": "عسل نحل الجبال",
+      "type": "video",
+      "url": "https://drive.google.com/file/d/1SL9hleUiaxc11wT20f6mLmRc6bMhm5sW/view",
+      "preview": "https://drive.google.com/file/d/1SL9hleUiaxc11wT20f6mLmRc6bMhm5sW/preview"
+    },
+    {
+      "brand": "ستيفيانا",
+      "type": "video",
+      "url": "https://drive.google.com/file/d/1SNwplquKl7WgN4pG2-o9wCXu1RSWASyJ/view",
+      "preview": "https://drive.google.com/file/d/1SNwplquKl7WgN4pG2-o9wCXu1RSWASyJ/preview"
+    },
+    {
       "brand": "موبايلي",
       "selected": true,
       "type": "folder",

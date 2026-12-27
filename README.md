@@ -16,6 +16,6 @@
 
 ## وسائط الأعمال
 
-ترتبط نسخ MP4 المعتمدة بملفات البطاقات من خلال `assets/editorial/r2-media.js` وتُشغّل من `media.anasomar.sa`. ملفات الفيديو الكاملة ليست جزءًا من مستودع GitHub. يحتفظ الموقع بروابط المجلدات الأصلية.
+ترتبط نسخ MP4 على R2 بالبطاقات من خلال `assets/editorial/r2-media.js` وتُشغّل من `media.anasomar.sa`. عند عدم وجود نسخة على R2، تُشغّل المقاطع المحددة في `localFilms` من `assets/editorial/film-<id>.mp4`. يحتفظ الموقع بروابط Drive الأصلية.
 
 لوحة الإدارة تستخدم صلاحية `Contents: Read and write` المقيّدة بمستودع `anas-model-portfolio` فقط. اتصال المتصفح السابق لا ينتقل إلى النطاق الجديد.
