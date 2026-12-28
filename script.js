@@ -590,6 +590,7 @@ for (const btn of all(".shot-button"))
   };
 if ($("#tickerTrack")) {
 const brandSet = el("div", "brand-set");
+const tickerAssets = { ...assets, ستيفيانا: { file: "steviana.png" } };
 // Compensate for whitespace and different logo proportions without altering the source artwork.
 const tickerLogoScale = {
   "mobily.svg": 1.18,
@@ -602,10 +603,12 @@ const tickerLogoScale = {
   "calo.svg": 1.16,
   "aljazira.svg": 1.08,
   "safa.png": 1.45,
+  "steviana.png": 1.8,
 };
 for (const brand of [
   "موبايلي",
   "فورد",
+  "ستيفيانا",
   "تويوتا عبداللطيف جميل",
   "بيجو",
   "جاكو للسيارات",
@@ -619,17 +622,18 @@ for (const brand of [
   "مياه صفا",
   "معرض الشارقة الدولي للكتاب",
 ]) {
-  if (!assets[brand]) continue;
+  const asset = tickerAssets[brand];
+  if (!asset) continue;
   const mark = el("span", "brand-mark");
-  const hasAlSayedTickerLogo = assets[brand].file === "alsayed-verified.jpg";
+  const hasAlSayedTickerLogo = asset.file === "alsayed-verified.jpg";
   if (hasAlSayedTickerLogo) mark.classList.add("brand-mark--alsayed");
   if (brand === "معرض الشارقة الدولي للكتاب") {
     mark.classList.add("brand-mark--backed");
-    mark.style.backgroundColor = assets[brand].background;
+    mark.style.backgroundColor = asset.background;
   }
   const img = el("img");
-  img.src = "assets/work-brands/" + (hasAlSayedTickerLogo ? "alsayed-ticker.png" : assets[brand].file);
-  const size = tickerLogoScale[assets[brand].file];
+  img.src = "assets/work-brands/" + (hasAlSayedTickerLogo ? "alsayed-ticker.png" : asset.file);
+  const size = tickerLogoScale[asset.file];
   if (size) img.style.setProperty("--ticker-logo-scale", size);
   img.alt = tr(brand, titles[brand] || brand);
   mark.append(img);

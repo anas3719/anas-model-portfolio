@@ -1,6 +1,7 @@
 {
   "checked": "2026-11-08",
   "records": [
+    {"id":"steviana","file":"steviana.png","page":"https://stevianaarabia.com/","asset":"https://stevianaarabia.com/wp-content/uploads/2024/12/Logo_en.png","sha256":"37ebca720abe53e7d1afb10f51722ffc73a812405c9811871e2a004fea382151"},
     {"id":"yusrayn","file":"yusrayn.jpg","page":"Owner-supplied Yosrain Real Estate identity","asset":"yusrayn.jpg","sha256":"cf7250d4e9bd12c5bf1a13724a05faa7532dafeb55c800ea9b336a7cecd0fb54"},
     {"id":"watan-bila-mukhalif","file":"watan-bila-mukhalif.png","page":"Owner-supplied campaign identity","asset":"watan-bila-mukhalif.png","sha256":"e640958566e0ff152df7f21546621ad69e88aae422294d0c98e35a28f7808dd6"},
     {"id":"pteam","file":"pteam.webp","page":"https://pteam.sa","asset":"https://pteam.b-cdn.net/wp-content/smush-webp/2022/06/pteam-logo-04-300x300.png.webp","sha256":"e33d79796763f53b9b024dfbc6e31995b7d6e349a39af3654b32c413047a93b7"},
