@@ -16,6 +16,6 @@
 
 ## وسائط الأعمال
 
-ترتبط نسخ MP4 على R2 بالبطاقات من خلال `assets/editorial/r2-media.js` وتُشغّل من `media.anasomar.sa`. عند عدم وجود نسخة على R2، تُشغّل المقاطع المحددة في `localFilms` من `assets/editorial/film-<id>.mp4`. يحتفظ الموقع بروابط Drive الأصلية.
+ترتبط نسخ MP4 على R2 بالبطاقات من خلال `assets/editorial/r2-media.js` وتُشغّل من `media.anasomar.sa`. يحتفظ الموقع بروابط Drive الأصلية والبوسترات ومقاطع المعاينة القصيرة.
 
 لوحة الإدارة تستخدم صلاحية `Contents: Read and write` المقيّدة بمستودع `anas-model-portfolio` فقط. اتصال المتصفح السابق لا ينتقل إلى النطاق الجديد.

@@ -104,5 +104,7 @@ window.portfolioMediaFiles = Object.freeze({
   "1eZB7WwRHiGPA51JWaVvmMBzYYAve1u2h": "102-1eZB7WwRHiGPA51JWaVvmMBzYYAve1u2h.mp4",
   "1ZgXlisWgsExK_QOOjpzozraqKPC_4aH5": "103-1ZgXlisWgsExK_QOOjpzozraqKPC_4aH5.mp4",
   "1UfG8WU7EBCkJop8SfUUhq8ASpk0dNAaa": "104-1UfG8WU7EBCkJop8SfUUhq8ASpk0dNAaa.mp4",
-  "14QNWQhT3xWN7t906GlhG-siYl7J0-XoR": "105-14QNWQhT3xWN7t906GlhG-siYl7J0-XoR.mp4"
+  "14QNWQhT3xWN7t906GlhG-siYl7J0-XoR": "105-14QNWQhT3xWN7t906GlhG-siYl7J0-XoR.mp4",
+  "1SL9hleUiaxc11wT20f6mLmRc6bMhm5sW": "106-1SL9hleUiaxc11wT20f6mLmRc6bMhm5sW.mp4",
+  "1SNwplquKl7WgN4pG2-o9wCXu1RSWASyJ": "107-1SNwplquKl7WgN4pG2-o9wCXu1RSWASyJ.mp4"
 });

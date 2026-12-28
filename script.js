@@ -5,12 +5,9 @@ const motion = matchMedia("(prefers-reduced-motion:reduce)");
 const fine = matchMedia("(hover:hover) and (pointer:fine)");
 const works = window.portfolioWorks;
 const assets = window.portfolioBrandAssets;
-const localFilms = new Set([
+const stills = new Set([
   "1SL9hleUiaxc11wT20f6mLmRc6bMhm5sW",
   "1SNwplquKl7WgN4pG2-o9wCXu1RSWASyJ",
-]);
-const stills = new Set([
-  ...localFilms,
   "1yWeN46RAppMlhTXq2VTMy-Z7chmQ1FL_",
   "1Hm06kTEHzQgti_LES5AUSp6um7xSJ18l",
   "1EMDIBTvQODlARs3rUfmPoxd_z3Jh2s2L",
@@ -309,7 +306,6 @@ function openFilm(target, w, tapFocus = false) {
   if (!id) return;
   const mediaFile = window.portfolioMediaFiles?.[id];
   if (mediaFile) return openNativeFilm(target, w, id, new URL(mediaFile, window.portfolioMediaBase).href, tapFocus);
-  if (localFilms.has(id)) return openNativeFilm(target, w, id, `assets/editorial/film-${id}.mp4`, tapFocus);
   const movie = el("iframe", "full-film");
   movie.setAttribute("aria-label", nameOf(w));
   const poster = target.closest(".work-card")?.querySelector(".poster-art");
