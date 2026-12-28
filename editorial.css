@@ -1098,7 +1098,7 @@ html[dir="ltr"] .cover-word::after {
 }
 #tickerTrack:has(.brand-set) {
   direction: ltr;
-  animation-duration: 44s;
+  animation-duration: 59s;
   will-change: transform;
 }
 .ticker:not(.ticker-in-view) #tickerTrack {
@@ -1118,6 +1118,11 @@ html[dir="ltr"] .cover-word::after {
   width: 100%;
   height: 100%;
   transform: scale(var(--ticker-logo-scale, 1));
+}
+/* The Telgani icon occupies the central 37% of its wide source. */
+.brand-mark img[src$="/telgani.png"] {
+  object-fit: cover;
+  clip-path: inset(0 31%);
 }
 .brand-mark--backed {
   padding: 4px 6px;

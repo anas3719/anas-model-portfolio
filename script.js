@@ -603,30 +603,39 @@ const tickerLogoScale = {
   "aljazira.svg": 1.08,
   "safa.png": 1.45,
   "steviana.png": 1.8,
+  "luna-verified.png": 1.24,
+  "sharbatly.png": 1.18,
+  "telgani.png": 1.28,
+  "iu.svg": 1.25,
 };
 for (const brand of [
   "موبايلي",
   "فورد",
   "ستيفيانا",
   "تويوتا عبداللطيف جميل",
+  "لونا",
   "بيجو",
+  "الشربتلي",
   "جاكو للسيارات",
   "تمارا",
   "لولو ماركت",
-  "بيتونيا",
+  "كنان",
   "كالو CALO",
   "أسماك السيد",
+  "تلقاني",
   "ماكدونالدز",
   "الجزيرة تكافل",
+  "اوت باك ستيك هاوس",
   "مياه صفا",
   "معرض الشارقة الدولي للكتاب",
+  "الجامعة الإسلامية بالمدينة المنورة",
 ]) {
   const asset = assets[brand];
   if (!asset) continue;
   const mark = el("span", "brand-mark");
   const hasAlSayedTickerLogo = asset.file === "alsayed-verified.jpg";
   if (hasAlSayedTickerLogo) mark.classList.add("brand-mark--alsayed");
-  if (brand === "معرض الشارقة الدولي للكتاب") {
+  if (brand === "معرض الشارقة الدولي للكتاب" || brand === "كنان") {
     mark.classList.add("brand-mark--backed");
     mark.style.backgroundColor = asset.background;
   }
