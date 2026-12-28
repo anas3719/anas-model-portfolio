@@ -1375,6 +1375,31 @@ html[dir="ltr"] .cover-word::after {
   .archive .poster .poster-logo { flex-basis: 32px; width: 32px; height: 22px; }
   .shelf-controls .shelf-all { padding-inline: 8px; }
 }
+/* Only the transparent side margins of the wide Steviana artwork are cropped. */
+.poster .work-info .poster-logo[src$="/steviana.png"] {
+  width: 58px;
+  flex-basis: 58px;
+  height: 29px;
+  object-fit: cover;
+}
+.poster .work-info .poster-logo[src$="/nahl-aljibal.jpg"] {
+  width: 40px;
+  flex-basis: 40px;
+  height: 35px;
+  padding: 0;
+}
+@media (max-width: 650px) {
+  .poster .work-info .poster-logo[src$="/steviana.png"] {
+    width: 43px;
+    flex-basis: 43px;
+    height: 22px;
+  }
+  .poster .work-info .poster-logo[src$="/nahl-aljibal.jpg"] {
+    width: 32px;
+    flex-basis: 32px;
+    height: 28px;
+  }
+}
 .poster .work-info .editorial-wordmark {
   font: 400 23px/1.25 Rakkas, Portfolio, serif;
   color: #fff5e7;

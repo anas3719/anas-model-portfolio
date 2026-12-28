@@ -590,7 +590,6 @@ for (const btn of all(".shot-button"))
   };
 if ($("#tickerTrack")) {
 const brandSet = el("div", "brand-set");
-const tickerAssets = { ...assets, ستيفيانا: { file: "steviana.png" } };
 // Compensate for whitespace and different logo proportions without altering the source artwork.
 const tickerLogoScale = {
   "mobily.svg": 1.18,
@@ -622,7 +621,7 @@ for (const brand of [
   "مياه صفا",
   "معرض الشارقة الدولي للكتاب",
 ]) {
-  const asset = tickerAssets[brand];
+  const asset = assets[brand];
   if (!asset) continue;
   const mark = el("span", "brand-mark");
   const hasAlSayedTickerLogo = asset.file === "alsayed-verified.jpg";
