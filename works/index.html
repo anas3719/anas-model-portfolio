@@ -6,7 +6,7 @@
     <base href="../" />
     <title>أرشيف الأعمال | أنس عمر</title>
     <link rel="canonical" href="https://anasomar.sa/works/" />
-    <link rel="stylesheet" href="editorial.css?v=21" />
+    <link rel="stylesheet" href="editorial.css?v=22" />
   </head>
   <body class="archive-page">
     <header class="site-header">
@@ -21,11 +21,13 @@
         <span class="folio" dir="ltr">ANAS OMAR / WORK ARCHIVE</span>
         <h1 data-en="Work archive">أرشيف الأعمال</h1>
       </header>
-      <nav class="archive-filters" aria-label="تصنيف الأعمال" data-label-en="Work category">
-        <a href="works/" data-archive-type="all" data-en="All">الكل</a>
-        <a href="works/?type=regular" data-archive-type="regular" data-en="Commercials">إعلانات تجارية</a>
-        <a href="works/?type=ugc" data-archive-type="ugc" data-en="UGC">محتوى UGC</a>
-      </nav>
+      <div class="works-toolbar">
+        <nav class="archive-filters" aria-label="تصنيف الأعمال" data-label-en="Work category">
+          <a href="works/?type=regular" data-archive-type="regular" data-en="Commercials">إعلانات عادية</a>
+          <a href="works/?type=ugc" data-archive-type="ugc" dir="ltr">UGC</a>
+        </nav>
+        <button class="preview-toggle" type="button" aria-label="إيقاف المعاينات"></button>
+      </div>
       <div id="archiveStage">
         <div id="archiveGrid" class="work-grid"></div>
       </div>
@@ -50,6 +52,6 @@
     <script src="work-brand-assets.js?v=10"></script>
     <script src="assets/editorial/archive-film-ratios.js?v=108"></script>
     <script src="assets/editorial/r2-media.js?v=108"></script>
-    <script src="script.js?v=26"></script>
+    <script src="script.js?v=27"></script>
   </body>
 </html>

@@ -38,7 +38,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="editorial.css?v=21" />
+    <link rel="stylesheet" href="editorial.css?v=22" />
   </head>
   <body id="top">
     <a class="skip" href="#works"
@@ -163,72 +163,18 @@
             <span data-en="selected clients">جهة مختارة</span></span
           >
         </div>
-        <div class="work-shelf" data-shelf="regular">
-          <div class="shelf-head">
-            <h3 id="commercials" data-en="Commercials">إعلانات تجارية</h3>
-            <div class="shelf-controls">
-              <a class="shelf-all" href="works/?type=regular" data-en="View all">شاهد الكل</a>
-              <button
-                type="button"
-                data-scroll="-1"
-                aria-controls="workGrid"
-                aria-label="السابق"
-                data-label-en="Previous"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                data-scroll="1"
-                aria-controls="workGrid"
-                aria-label="التالي"
-                data-label-en="Next"
-              >
-                ›
-              </button>
-            </div>
+        <div class="works-toolbar">
+          <div class="work-tabs" role="group" aria-label="تصنيف الأعمال" data-label-en="Work category">
+            <button id="commercials" data-selection="regular" aria-controls="workGrid" aria-pressed="true" data-en="Commercials">إعلانات عادية</button>
+            <button id="ugc" data-selection="ugc" aria-controls="workGrid" aria-pressed="false" dir="ltr">UGC</button>
           </div>
-          <div
-            id="workGrid"
-            class="work-grid"
-            role="region"
-            aria-labelledby="commercials"
-            tabindex="0"
-          ></div>
+          <button class="preview-toggle" type="button" aria-label="إيقاف المعاينات"></button>
+          <a id="viewAll" class="shelf-all" href="works/?type=regular" data-en="View all">شاهد الكل</a>
+          <a class="grid-top" href="#top" aria-label="العودة لأعلى الصفحة" data-label-en="Back to top">
+            <img class="work-icon" src="assets/editorial/lucide/arrow-up.svg" alt="" />
+          </a>
         </div>
-        <div class="work-shelf" data-shelf="ugc">
-          <div class="shelf-head">
-            <h3 id="ugc" data-en="UGC">محتوى UGC</h3>
-            <div class="shelf-controls">
-              <a class="shelf-all" href="works/?type=ugc" data-en="View all">شاهد الكل</a>
-              <button
-                type="button"
-                data-scroll="-1"
-                aria-controls="ugcGrid"
-                aria-label="السابق"
-                data-label-en="Previous"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                data-scroll="1"
-                aria-controls="ugcGrid"
-                aria-label="التالي"
-                data-label-en="Next"
-              >
-                ›
-              </button>
-            </div>
-          </div>
-          <div
-            id="ugcGrid"
-            class="work-grid"
-            role="region"
-            aria-labelledby="ugc"
-            tabindex="0"
-          ></div>
-        </div>
+        <div id="workGrid" class="work-grid" role="region" aria-labelledby="commercials"></div>
       </section>
       <section id="reel" class="spread portfolio-reel">
         <div>
@@ -771,6 +717,6 @@
     <script src="work-brand-assets.js?v=10"></script>
     <script src="assets/editorial/archive-film-ratios.js?v=108"></script>
     <script src="assets/editorial/r2-media.js?v=108"></script>
-    <script src="script.js?v=26"></script>
+    <script src="script.js?v=27"></script>
   </body>
 </html>
