@@ -1393,6 +1393,11 @@ html[dir="ltr"] .cover-word::after {
   height: 35px;
   padding: 0;
 }
+.poster .work-info .poster-logo[src$="/smart-building.png"] {
+  width: 31px;
+  flex-basis: 31px;
+  height: 38px;
+}
 @media (max-width: 650px) {
   .poster .work-info .poster-logo[src$="/steviana.png"] {
     width: 43px;

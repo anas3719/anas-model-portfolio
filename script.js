@@ -6,6 +6,7 @@ const fine = matchMedia("(hover:hover) and (pointer:fine)");
 const works = window.portfolioWorks;
 const assets = window.portfolioBrandAssets;
 const stills = new Set([
+  "1M_14DBRoySVO7x7sJr_Qt-54T1hMA2je",
   "1SL9hleUiaxc11wT20f6mLmRc6bMhm5sW",
   "1SNwplquKl7WgN4pG2-o9wCXu1RSWASyJ",
   "1yWeN46RAppMlhTXq2VTMy-Z7chmQ1FL_",
@@ -39,6 +40,7 @@ const stills = new Set([
 ]);
 const stillOnly = new Set(["1xqeXEH5hTlAGKdC7y-vDMoG5BPvRhj2V", "13z9L275H2soEH2kYgZN-W1B1zJNA2s-6"]);
 const titles = {
+  "المبنى الذكي": "Smart Building",
   "عسل نحل الجبال": "Nahl Aljibal Honey",
   ستيفيانا: "Steviana",
   "أسماك السيد": "Al Sayed Seafood",

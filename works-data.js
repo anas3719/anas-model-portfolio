@@ -1,6 +1,12 @@
 window.portfolioWorks = {
   "regular": [
     {
+      "brand": "المبنى الذكي",
+      "type": "video",
+      "url": "https://drive.google.com/file/d/1M_14DBRoySVO7x7sJr_Qt-54T1hMA2je/view",
+      "preview": "https://drive.google.com/file/d/1M_14DBRoySVO7x7sJr_Qt-54T1hMA2je/preview"
+    },
+    {
       "brand": "عسل نحل الجبال",
       "type": "video",
       "url": "https://drive.google.com/file/d/1SL9hleUiaxc11wT20f6mLmRc6bMhm5sW/view",

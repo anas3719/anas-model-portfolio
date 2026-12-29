@@ -1,6 +1,7 @@
 {
   "checked": "2026-11-08",
   "records": [
+    {"id":"smart-building","file":"smart-building.png","page":"https://salla.sa/sbuildingsa","asset":"https://cdn.salla.sa/LjaJ/TYe3cLPblsJfVHy5P2SxfzEmNWKgYGd8Nh21FT8d.png","sha256":"6f0fda4b0e8048b7da9d212a62e7f12f1f69ca4fd0313cdad8ea980b5b20126b"},
     {"id":"nahl-aljibal","file":"nahl-aljibal.jpg","page":"https://nahlaljibal.sa/","asset":"https://cdn.salla.sa/xAvEoG/3PEstWiiNJ2Iuw9zLTEWmYjHvEP83ilJcPYQNsYU.jpg","sha256":"9c89d2b952a45625969506fc986bad2a81a73e166495f82614c264670733cfd3"},
     {"id":"steviana","file":"steviana.png","page":"https://stevianaarabia.com/","asset":"https://stevianaarabia.com/wp-content/uploads/2024/12/Logo_en.png","sha256":"37ebca720abe53e7d1afb10f51722ffc73a812405c9811871e2a004fea382151"},
     {"id":"yusrayn","file":"yusrayn.jpg","page":"Owner-supplied Yosrain Real Estate identity","asset":"yusrayn.jpg","sha256":"cf7250d4e9bd12c5bf1a13724a05faa7532dafeb55c800ea9b336a7cecd0fb54"},
