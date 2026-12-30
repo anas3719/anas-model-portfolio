@@ -1,24 +1,6 @@
 window.portfolioWorks = {
   "regular": [
     {
-      "brand": "Just.ad",
-      "type": "video",
-      "url": "https://drive.google.com/file/d/1VcJ2JDj8FPAQ6SrxN-P8dnyY6gYw5oGu/view",
-      "preview": "https://drive.google.com/file/d/1VcJ2JDj8FPAQ6SrxN-P8dnyY6gYw5oGu/preview"
-    },
-    {
-      "brand": "المبنى الذكي",
-      "type": "video",
-      "url": "https://drive.google.com/file/d/1H572Il13IRKqmQ3UQxB1P8B-j4VmW4bD/view",
-      "preview": "https://drive.google.com/file/d/1H572Il13IRKqmQ3UQxB1P8B-j4VmW4bD/preview"
-    },
-    {
-      "brand": "عسل نحل الجبال",
-      "type": "video",
-      "url": "https://drive.google.com/file/d/1SL9hleUiaxc11wT20f6mLmRc6bMhm5sW/view",
-      "preview": "https://drive.google.com/file/d/1SL9hleUiaxc11wT20f6mLmRc6bMhm5sW/preview"
-    },
-    {
       "brand": "ستيفيانا",
       "type": "video",
       "url": "https://drive.google.com/file/d/1SNwplquKl7WgN4pG2-o9wCXu1RSWASyJ/view",
@@ -494,6 +476,24 @@ window.portfolioWorks = {
     }
   ],
   "ugc": [
+    {
+      "brand": "Just.ad",
+      "type": "video",
+      "url": "https://drive.google.com/file/d/1VcJ2JDj8FPAQ6SrxN-P8dnyY6gYw5oGu/view",
+      "preview": "https://drive.google.com/file/d/1VcJ2JDj8FPAQ6SrxN-P8dnyY6gYw5oGu/preview"
+    },
+    {
+      "brand": "المبنى الذكي",
+      "type": "video",
+      "url": "https://drive.google.com/file/d/1H572Il13IRKqmQ3UQxB1P8B-j4VmW4bD/view",
+      "preview": "https://drive.google.com/file/d/1H572Il13IRKqmQ3UQxB1P8B-j4VmW4bD/preview"
+    },
+    {
+      "brand": "عسل نحل الجبال",
+      "type": "video",
+      "url": "https://drive.google.com/file/d/1SL9hleUiaxc11wT20f6mLmRc6bMhm5sW/view",
+      "preview": "https://drive.google.com/file/d/1SL9hleUiaxc11wT20f6mLmRc6bMhm5sW/preview"
+    },
     {
       "brand": "مستقبل اللغات",
       "selected": true,
