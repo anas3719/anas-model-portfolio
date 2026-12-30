@@ -1,5 +1,6 @@
 // Separate from editable work data so admin saves cannot discard verified assets.
 window.portfolioBrandAssets = {
+  "Just.ad": {"file":"just-ad.svg","background":"#ffffff","ink":"#051416"},
   "المبنى الذكي": {"file":"smart-building.png","background":"#ffffff","ink":"#3d686c"},
   "عسل نحل الجبال": {"file":"nahl-aljibal.jpg","background":"#ffffff","ink":"#483116"},
   "ستيفيانا": {"file":"steviana.png","background":"#ffffff","ink":"#163c8c"},

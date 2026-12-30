@@ -1,6 +1,12 @@
 window.portfolioWorks = {
   "regular": [
     {
+      "brand": "Just.ad",
+      "type": "video",
+      "url": "https://drive.google.com/file/d/1VcJ2JDj8FPAQ6SrxN-P8dnyY6gYw5oGu/view",
+      "preview": "https://drive.google.com/file/d/1VcJ2JDj8FPAQ6SrxN-P8dnyY6gYw5oGu/preview"
+    },
+    {
       "brand": "المبنى الذكي",
       "type": "video",
       "url": "https://drive.google.com/file/d/1H572Il13IRKqmQ3UQxB1P8B-j4VmW4bD/view",
