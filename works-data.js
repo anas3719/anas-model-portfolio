@@ -3,8 +3,8 @@ window.portfolioWorks = {
     {
       "brand": "المبنى الذكي",
       "type": "video",
-      "url": "https://drive.google.com/file/d/1M_14DBRoySVO7x7sJr_Qt-54T1hMA2je/view",
-      "preview": "https://drive.google.com/file/d/1M_14DBRoySVO7x7sJr_Qt-54T1hMA2je/preview"
+      "url": "https://drive.google.com/file/d/1H572Il13IRKqmQ3UQxB1P8B-j4VmW4bD/view",
+      "preview": "https://drive.google.com/file/d/1H572Il13IRKqmQ3UQxB1P8B-j4VmW4bD/preview"
     },
     {
       "brand": "عسل نحل الجبال",
