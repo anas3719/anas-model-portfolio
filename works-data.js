@@ -539,13 +539,6 @@ window.portfolioWorks = {
       "preview": "https://drive.google.com/file/d/1pM7tj09ALqMslqD0ZYS6-0gy7Z6wFe5b/preview"
     },
     {
-      "brand": "فعالية عينك على البحر",
-      "selected": true,
-      "type": "video",
-      "url": "https://drive.google.com/file/d/1QIlsLZypxdx8bkBbu9iCE8LSfhkdCC3h/view",
-      "preview": "https://drive.google.com/file/d/1QIlsLZypxdx8bkBbu9iCE8LSfhkdCC3h/preview"
-    },
-    {
       "brand": "من الصفر للنشر",
       "type": "video",
       "url": "https://drive.google.com/file/d/1f2yA92Ikknazy-FcxY612ZXj12eAtUyN/view",
